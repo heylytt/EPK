@@ -54,9 +54,36 @@ details[open] + .envelope .seal{opacity:0;scale:.68}
 footer{margin:2rem auto 0;color:#f3d3a4;font-size:.62rem;letter-spacing:.24em;text-transform:uppercase}
 @keyframes unfold{0%{opacity:0;transform:translateY(1.2rem) scale(.97)}100%{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* The opening scene is decorative; the note remains a native disclosure. */
+.scene{position:fixed;inset:0;overflow:hidden;isolation:isolate;pointer-events:none;z-index:0}
+.scene::before,.scene::after{content:"";position:absolute;top:0;bottom:0;width:54%;opacity:.83;background:linear-gradient(90deg,#20030b70,transparent 35%,#24050c90),repeating-linear-gradient(90deg,#360713 0%,#7c192b 9%,#941f32 15%,#470d1c 21%,#260710 28%);box-shadow:0 0 4rem #150209a0}
+.scene::before{left:0;transform:translateX(-79%);animation:curtain-left 1.35s cubic-bezier(.22,.68,.16,1) both}
+.scene::after{right:0;transform:translateX(79%) scaleX(-1);animation:curtain-right 1.35s cubic-bezier(.22,.68,.16,1) both}
+main{position:relative;z-index:1}
+.masthead{animation:title-in .8s .16s both}
+.stage{animation:stage-in .85s .31s both}
+.envelope{isolation:isolate;background:linear-gradient(140deg,#a5293b,#6c1024 45%,#350610);border:1px solid #c88d62;box-shadow:0 27px 62px #100007be,inset 0 0 0 3px #631025,inset 0 0 0 4px #d7a37356}
+.envelope::before{content:"";position:absolute;inset:.4rem;border:1px solid #f3bb7a45;border-radius:2px;z-index:3;pointer-events:none}
+.envelope .liner{clip-path:polygon(0 0,100% 0,50% 95%);background:repeating-conic-gradient(from 235deg at 50% 88%,#87461a 0deg 2deg,#d49d4c 2deg 4deg,#f4d290 4deg 5deg,#bb7836 5deg 7deg);filter:saturate(.88)}
+.envelope .fold::after{background:linear-gradient(150deg,#ab3345,#611125 58%,#390816);box-shadow:inset 0 0 0 1px #ffe5a43d}
+.envelope .flap{transition:transform .58s cubic-bezier(.25,.7,.24,1),opacity .55s;box-shadow:inset 0 -3px 0 #db9b6499}
+.envelope .seal{z-index:4;background:radial-gradient(ellipse at 28% 24%,#fff0bd,#d8a453 51%,#b4712d 75%,#8e4d18);box-shadow:0 .4rem .8rem #250309b0,inset 0 0 0 2px #85451865}
+details[open] .letter{animation:paper-out .78s .12s cubic-bezier(.18,.78,.24,1) both}
+details[open] + .envelope{opacity:.35;transform:translateY(-.55rem) scale(.91)}
+details[open] + .envelope .flap{transform:rotateX(171deg);opacity:.12}
+.letter .corner{display:block;width:clamp(1.1rem,4vw,1.8rem);aspect-ratio:1;border-top:2px solid #a16b3b;border-left:2px solid #a16b3b;position:absolute;inset:.9rem auto auto .9rem;pointer-events:none}
+.letter .corner--end{inset:auto .9rem .9rem auto;rotate:180deg}
+@keyframes curtain-left{from{transform:translateX(0)}to{transform:translateX(-79%)}}
+@keyframes curtain-right{from{transform:translateX(0) scaleX(-1)}to{transform:translateX(79%) scaleX(-1)}}
+@keyframes title-in{from{opacity:0;transform:translateY(.45rem)}to{opacity:1;transform:none}}
+@keyframes stage-in{from{opacity:0;transform:translateY(1.6rem) scale(.975)}to{opacity:1;transform:none}}
+@keyframes paper-out{from{opacity:0;transform:translateY(3.1rem) scale(.95);clip-path:inset(0 0 63% 0)}50%{opacity:1}to{opacity:1;transform:none;clip-path:inset(0 0 0 0)}}
+
 </style>
 </head>
 <body>
+<div class="scene" aria-hidden="true"></div>
 <main>
 <header class="masthead">
 <span class="mark"><svg viewBox="0 0 64 64" width="34" height="34" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M32 45c0-7 3-12 6-16m-6 16c-4-7-10-10-16-9 2 7 8 10 16 10 3-6 8-8 15-7-3 6-8 8-15 8v10M34 34c-9 0-16-5-16-12 0-4 3-7 7-7 0-5 4-8 8-8 5 0 8 3 9 7 6 0 10 4 10 8 0 7-8 12-18 12Z"/><path d="M25 15c-1 7 4 14 9 19 3-6 10-8 8-20m-15-2c4 0 9 2 12 6-6 0-10 3-11 8"/></svg></span>
@@ -68,6 +95,7 @@ footer{margin:2rem auto 0;color:#f3d3a4;font-size:.62rem;letter-spacing:.24em;te
 <details>
 <summary><span class="open">Open the note</span><span class="close">Close the note</span></summary>
 <article class="letter" aria-labelledby="letter-title">
+<span class="corner" aria-hidden="true"></span><span class="corner corner--end" aria-hidden="true"></span>
 <p class="eyebrow">Rose &amp; Promises</p>
 <h2 id="letter-title">It was an honor having you there.</h2>
 <p>Thank you for coming to The LYTT Experience, for sitting close and listening, and for letting me share the stories behind <em>Rose &amp; Promises</em> with you. Hearing the songs with you in the room made them feel new to me again.</p>
