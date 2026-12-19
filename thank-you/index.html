@@ -50,7 +50,7 @@ details[open] .close{display:inline}
 details[open] + .envelope{opacity:.27;transform:translateY(-.35rem) scale(.87);transform-origin:top center}
 details[open] + .envelope .flap{transform:rotateX(155deg);opacity:.08}
 details[open] + .envelope .seal{opacity:0;scale:.68}
-.video-slot{border-top:1px solid #b8885870;padding-top:1.15rem}.video-slot .video-label{margin-bottom:.7rem}.video-slot iframe{height:auto;border-radius:4px;background:#36111b}.video-link{display:inline-block;margin-top:.55rem;color:#711c29;text-underline-offset:.2em;font-size:.82rem}
+.video-slot{border-top:1px solid #b8885870;padding-top:1.15rem}.video-slot .video-label{margin-bottom:.7rem}.video-slot video,.video-slot iframe{height:auto;border-radius:4px;background:#36111b}.video-link{display:inline-block;margin-top:.55rem;color:#711c29;text-underline-offset:.2em;font-size:.82rem}
 footer{margin:2rem auto 0;color:#f3d3a4;font-size:.62rem;letter-spacing:.24em;text-transform:uppercase}
 @keyframes unfold{0%{opacity:0;transform:translateY(1.2rem) scale(.97)}100%{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -103,8 +103,10 @@ details[open] + .envelope .flap{transform:rotateX(171deg);opacity:.12}
 <p class="signature">Love,<br><span class="sign">LYTT</span></p>
 <section class="video-slot" aria-label="Video from LYTT">
 <p class="eyebrow video-label">A thank-you from LYTT</p>
-<iframe src="https://www.youtube-nocookie.com/embed/yLS0N80lw30" title="Thank You — LYTT" width="560" height="315" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-<a class="video-link" href="https://youtu.be/yLS0N80lw30">Watch on YouTube</a>
+<video width="1280" height="720" controls playsinline preload="none" poster="./thank-you-poster.jpg" aria-label="Thank You from LYTT">
+<source src="./lytt-thank-you.mp4" type="video/mp4">
+<a href="./lytt-thank-you.mp4">Open the thank-you video</a>
+</video>
 </section>
 </article>
 </details>
