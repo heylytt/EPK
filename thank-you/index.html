@@ -50,6 +50,7 @@ details[open] .close{display:inline}
 details[open] + .envelope{opacity:.27;transform:translateY(-.35rem) scale(.87);transform-origin:top center}
 details[open] + .envelope .flap{transform:rotateX(155deg);opacity:.08}
 details[open] + .envelope .seal{opacity:0;scale:.68}
+.video-slot{border-top:1px solid #b8885870;padding-top:1.15rem}.video-slot .video-label{margin-bottom:.7rem}.video-slot iframe{height:auto;border-radius:4px;background:#36111b}.video-link{display:inline-block;margin-top:.55rem;color:#711c29;text-underline-offset:.2em;font-size:.82rem}
 footer{margin:2rem auto 0;color:#f3d3a4;font-size:.62rem;letter-spacing:.24em;text-transform:uppercase}
 @keyframes unfold{0%{opacity:0;transform:translateY(1.2rem) scale(.97)}100%{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -72,7 +73,31 @@ footer{margin:2rem auto 0;color:#f3d3a4;font-size:.62rem;letter-spacing:.24em;te
 <p>Thank you for coming to The LYTT Experience, for sitting close and listening, and for letting me share the stories behind <em>Rose &amp; Promises</em> with you. Hearing the songs with you in the room made them feel new to me again.</p>
 <p>Before you put the card away, write one promise you want to keep. Take a picture if you like, even if it’s just for you.</p>
 <p class="signature">Love,<br><span class="sign">LYTT</span></p>
-<div class="video-slot"></div>
+<section class="video-slot" aria-label="Video from LYTT">
+<p class="eyebrow video-label">A thank-you from LYTT</p>
+<p class="video-wait" id="video-wait">The video goes live on 20 December at midnight (UTC+1).</p>
+<template id="guest-video">
+<iframe src="https://www.youtube-nocookie.com/embed/yLS0N80lw30" title="Thank You — LYTT" width="560" height="315" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+<a class="video-link" href="https://youtu.be/yLS0N80lw30">Watch on YouTube</a>
+</template>
+<noscript><a class="video-link" href="https://youtu.be/yLS0N80lw30">Watch on YouTube once published</a></noscript>
+</section>
+<script>
+(() => {
+  const release = Date.parse("2026-12-20T00:00:00+01:00");
+  const waiting = document.getElementById("video-wait");
+  const video = document.getElementById("guest-video");
+  function reveal() {
+    const remaining = release - Date.now();
+    if (remaining > 0) {
+      setTimeout(reveal, Math.min(remaining, 2147483647));
+      return;
+    }
+    waiting.replaceWith(video.content.cloneNode(true));
+  }
+  reveal();
+})();
+</script>
 </article>
 </details>
 <div class="envelope" aria-hidden="true"><span class="liner"></span><span class="fold"></span><span class="flap"></span><span class="seal">LYTT</span></div>
