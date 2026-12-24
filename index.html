@@ -66,28 +66,27 @@ footer{border-top:1px solid var(--line);display:flex;flex-wrap:wrap;justify-cont
 .hero-actions .hero-primary{background:var(--accent);border:1px solid var(--accent);color:var(--paper);padding:.6rem 1.1rem;text-decoration:none}
 .hero-actions .hero-primary:hover{background:#56211e}
 .latest-section{padding-block:clamp(2rem,4vw,4rem)}
-.section-label{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;margin-bottom:1rem}
-.section-label h2{margin:0}.section-label>span{font-size:.73rem;letter-spacing:.11em;text-transform:uppercase;color:var(--cream-dim)}
-.award-feature{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);background:#652926;color:#f8edda;min-height:320px;overflow:hidden}
-.award-graphic{display:flex;flex-direction:column;justify-content:space-between;min-width:0;position:relative;isolation:isolate;padding:clamp(1.3rem,4vw,3rem);border-right:1px solid #e6c99760;background:radial-gradient(ellipse at 30% 45%,#975139 0%,#71332b 46%,#4a201c 100%)}
-.award-graphic::before{content:"";position:absolute;inset:1rem;border:1px solid #f1d8ae48;pointer-events:none;z-index:-1}
-.award-graphic .eyebrow{color:#f2d9ad;margin:.7rem 0 0}
-.award-graphic-title{font:clamp(2.7rem,6.1vw,5.6rem)/.87 var(--serif);letter-spacing:-.04em;margin:1.4rem 0;color:#ffefcf}
-.award-graphic-title em{font-weight:400;color:#eabb87}
-.award-graphic-footer{display:flex;align-items:center;gap:.6rem;font-size:.73rem;letter-spacing:.12em;text-transform:uppercase;color:#f2d9ad;margin-bottom:.65rem}
-.award-graphic-footer::before{content:"✦";font-size:1.05rem}
-.award-copy{padding:clamp(1.4rem,4vw,3.2rem);display:flex;flex-direction:column;justify-content:center}
-.award-copy .eyebrow{color:#ead3ad;margin:0 0 1rem}
-.award-copy h3{margin:0 0 .9rem;font:clamp(2.2rem,4vw,3.7rem)/.99 var(--serif);letter-spacing:-.015em}
-.award-copy p{margin:0 0 1rem;max-width:45ch;color:#f4dfcc}
-.award-links{display:flex;flex-wrap:wrap;gap:.15rem 1.15rem;align-items:center}
-.award-links a{display:inline-flex;align-items:center;min-height:44px;color:#ffefcf;font-size:.88rem;font-weight:600}
-.award-links a:focus-visible{outline-color:#ffefcf}
-.latest-note{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:.5rem 1rem;align-items:center;border-bottom:1px solid var(--line);padding:1.1rem 0}
-.latest-note .eyebrow{color:var(--accent);white-space:nowrap}.latest-note p{margin:0;font:clamp(1.25rem,2.1vw,1.65rem)/1.15 var(--serif)}
-.latest-note a{font-size:.9rem;display:inline-flex;align-items:center;min-height:44px}
-@media(max-width:650px){.award-feature{grid-template-columns:1fr}.award-graphic{min-height:15rem;border-right:0;border-bottom:1px solid #e6c99760}.award-graphic-title{font-size:clamp(3rem,12vw,4.6rem)}.section-label>span{font-size:.65rem}.latest-note{grid-template-columns:1fr auto}.latest-note .eyebrow{grid-column:1/-1}.award-copy{padding-bottom:1.8rem}}
-@media(max-width:370px){.latest-note{grid-template-columns:1fr}.latest-note a{justify-self:start}}
+.section-label{display:flex;justify-content:space-between;align-items:flex-end;gap:1rem;padding-bottom:1.55rem;border-bottom:1px solid var(--ink);margin-bottom:clamp(1.5rem,3vw,2rem)}
+.section-label .eyebrow{color:var(--accent);margin:0 0 .45rem}
+.section-label h2{margin:0;font:italic clamp(3.4rem,7vw,5.25rem)/.98 var(--serif);letter-spacing:-.02em}
+.section-label>span{font-size:.72rem;letter-spacing:.13em;text-transform:uppercase;color:var(--ink);padding-bottom:.3rem}
+.award-feature{display:grid;grid-template-columns:minmax(0,1.52fr) minmax(0,1fr);gap:clamp(1.5rem,3.8vw,3rem);align-items:start}
+.award-photo{margin:0;min-width:0}
+.award-photo img{width:100%;aspect-ratio:1.7;object-fit:cover;object-position:center;background:#201e22}
+.award-photo figcaption{font-size:.65rem;letter-spacing:.09em;text-transform:uppercase;color:var(--cream-dim);margin-top:.65rem;line-height:1.5}
+.award-copy{min-width:0;padding:0}
+.award-copy .eyebrow{color:var(--accent);margin:0 0 .75rem;letter-spacing:.12em}
+.award-copy h3{margin:0 0 1rem;font:clamp(2.6rem,4.7vw,4.15rem)/.99 var(--serif);letter-spacing:-.02em}
+.award-copy p{margin:0 0 .85rem;line-height:1.5;max-width:48ch;color:var(--ink)}
+.award-links{display:flex;flex-direction:column;align-items:flex-start;gap:0;margin-top:1rem}
+.award-links a{display:inline-flex;align-items:center;min-height:44px;color:var(--accent);font-size:1.08rem;font-weight:600}
+.award-links a+ a{font-size:.9rem;font-weight:400;color:var(--ink)}
+.latest-note{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) auto;gap:.5rem 1.5rem;align-items:center;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);padding:1.15rem 0;margin-top:1.7rem}
+.latest-note h3{margin:0;font:italic clamp(2.15rem,4.6vw,3.5rem)/1.1 var(--serif)}
+.latest-note p{margin:0;padding-left:clamp(1rem,3vw,2.4rem);border-left:1px solid var(--line);font-size:1.1rem}
+.latest-note a{font-size:1rem;display:inline-flex;align-items:center;min-height:44px;font-weight:600}
+@media(max-width:800px){.award-feature{grid-template-columns:1fr;gap:1.3rem}.award-photo img{aspect-ratio:1.6}.award-copy h3{font-size:clamp(2.6rem,7vw,4.1rem)}.section-label>span{font-size:.65rem;max-width:12ch;text-align:right}.latest-note{grid-template-columns:1fr auto;gap:.3rem 1rem}.latest-note h3{grid-column:1/-1}.latest-note p{border:0;padding:0}.latest-note a{text-align:right}}
+@media(max-width:360px){.latest-note{grid-template-columns:1fr}.latest-note a{justify-self:start}.section-label>span{display:none}}
 </style>
 <script type="application/ld+json">
 {
@@ -145,24 +144,24 @@ footer{border-top:1px solid var(--line);display:flex;flex-wrap:wrap;justify-cont
     <picture><source type="image/webp" srcset="/assets/images/lytt-about-480.webp 480w, /assets/images/lytt-about-960.webp 960w, /assets/images/lytt-about-1440.webp 1440w" sizes="(max-width: 768px) calc(100vw - 2rem), 42vw"><img class="bio-img" src="/assets/images/lytt-about.jpg" alt="Black-and-white portrait of Lytt" width="2979" height="3282" fetchpriority="high" /></picture>
   </section>
   <section class="page-section latest-section" id="latest" aria-labelledby="latest-heading">
-    <div class="section-label"><h2 id="latest-heading">Latest</h2><span>Artist news &amp; milestones</span></div>
+    <div class="section-label"><div><p class="eyebrow">Latest / Press</p><h2 id="latest-heading">In the news.</h2></div><span>Artist news &amp; milestones</span></div>
     <article class="award-feature" aria-labelledby="award-heading">
-      <div class="award-graphic" aria-hidden="true">
-        <p class="eyebrow">The Hague · Netherlands</p>
-        <div class="award-graphic-title">Elevate<br>Talent <em>2026</em></div>
-        <div class="award-graphic-footer">Winner · Lytt</div>
-      </div>
+      <figure class="award-photo">
+        <img src="/assets/images/lytt-elevate-2026.webp" alt="Lytt singing into a microphone at Amare, surrounded by blue light trails" width="1800" height="1200" loading="lazy" decoding="async">
+        <figcaption>Lytt performing at Amare, The Hague / Elevate Talent 2026</figcaption>
+      </figure>
       <div class="award-copy">
-        <p class="eyebrow"><time datetime="2026-12-06">December 6, 2026</time> · Milestone</p>
+        <p class="eyebrow"><time datetime="2026-12-06">06 Dec 2026</time> &nbsp; / &nbsp; The Hague</p>
         <h3 id="award-heading">Lytt wins Elevate Talent 2026.</h3>
-        <p>A new chapter. Lytt won the Elevate Talent finale at Amare in The Hague, presented by The Hague African Festival in partnership with Amare.</p>
+        <p>Lytt has won the Elevate Talent 2026 finale at Amare, presented by The Hague African Festival.</p>
+        <p>The finale brought together emerging African and diaspora artists for an evening of live music, celebrating new voices and creativity.</p>
         <div class="award-links">
-          <a href="https://www.instagram.com/p/Dg2h-jHEVBD/" target="_blank" rel="noopener noreferrer">Winner announcement ↗</a>
+          <a href="https://www.instagram.com/p/Dg2h-jHEVBD/" target="_blank" rel="noopener noreferrer">Read the announcement ↗</a>
           <a href="https://www.amare.nl/nl/agenda/african-living-room-sessions-j424" target="_blank" rel="noopener noreferrer">About the finale ↗</a>
         </div>
       </div>
     </article>
-    <div class="latest-note"><span class="eyebrow">Latest release</span><p>Rose &amp; Promises · Debut EP</p><a href="#music">Discover the EP ↓</a></div>
+    <div class="latest-note"><h3>Rose &amp; Promises</h3><p>Debut EP</p><a href="#music">Explore the music ↗</a></div>
   </section>
   <section class="page-section" id="music" aria-labelledby="music-heading">
     <h2 id="music-heading">Discography</h2>
